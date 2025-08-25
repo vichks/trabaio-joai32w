@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Início do Quiz</title>
+</head>
+<body>
+<h2>Digite seu nome para começar:</h2>
+
+<form th:action="@{/quiz/iniciar}" method="post">
+    <input type="text" name="nome" placeholder="Seu nome" required/>
+    <button type="submit">Começar</button>
+</form>
+
+<p th:if="${erro}" th:text="${erro}"></p>
+
+</body>
+</html>
+

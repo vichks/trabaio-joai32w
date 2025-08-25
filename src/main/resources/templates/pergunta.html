@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pergunta</title>
+</head>
+<body>
+
+<h2>Olá, <span th:text="${usuario}">Usuário</span>! Responda a pergunta:</h2>
+
+<h3 th:text="${pergunta.enunciado}">Pergunta aqui</h3>
+
+<form th:action="@{/quiz/responder}" method="post">
+    <div th:each="alt, iterStat : ${pergunta.alternativas}">
+        <input type="radio" name="alternativa" th:value="${iterStat.index}" required/>
+        <label th:text="${alt}"></label><br/>
+    </div>
+    <button type="submit">Responder</button>
+</form>
+
+</body>
+</html>
